@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KCI Academic Search</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-actions">
+                <button class="icon-btn" id="historyBtn" title="Search History">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 18a8 8 0 100-16 8 8 0 000 16z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M10 5v5l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button class="icon-btn" id="settingsBtn" title="Settings">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M16.5 10c0-.39-.03-.77-.08-1.15l2-1.56-2-3.46-2.35.95a6.5 6.5 0 00-1.98-1.15L11.5 1h-3l-.59 2.63a6.5 6.5 0 00-1.98 1.15l-2.35-.95-2 3.46 2 1.56A7.23 7.23 0 003.5 10c0 .39.03.77.08 1.15l-2 1.56 2 3.46 2.35-.95c.6.48 1.27.87 1.98 1.15L8.5 19h3l.59-2.63a6.5 6.5 0 001.98-1.15l2.35.95 2-3.46-2-1.56c.05-.38.08-.76.08-1.15z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="header-content">
+                <h1 class="logo">KCI Academic Search</h1>
+                <p class="tagline">Explore Korean scholarly literature</p>
+            </div>
+            <div class="decorative-line"></div>
+        </header>
+
+        <main class="main">
+            <section class="search-section">
+                <div class="search-container">
+                    <div class="search-box">
+                        <input 
+                            type="text" 
+                            id="keywordInput" 
+                            class="search-input" 
+                            placeholder="Search by keyword..."
+                            autocomplete="off"
+                        >
+                        <button id="searchBtn" class="search-btn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM19 19l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Search
+                        </button>
+                    </div>
+
+                    <div class="filters" id="filters">
+                        <button class="filter-toggle" id="filterToggle">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            Advanced Filters
+                        </button>
+                        
+                        <div class="filter-panel" id="filterPanel">
+                            <div class="filter-group">
+                                <label for="titleInput">Title</label>
+                                <input type="text" id="titleInput" placeholder="Search by title">
+                            </div>
+                            <div class="filter-group">
+                                <label for="authorInput">Author</label>
+                                <input type="text" id="authorInput" placeholder="Search by author">
+                            </div>
+                            <div class="filter-group">
+                                <label for="yearInput">Year</label>
+                                <input type="number" id="yearInput" placeholder="e.g., 2024" min="1900" max="2100">
+                            </div>
+                            <div class="filter-group">
+                                <label for="countInput">Results per page</label>
+                                <select id="countInput">
+                                    <option value="10">10</option>
+                                    <option value="20">20</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-section" id="resultsSection">
+                <div class="results-header" id="resultsHeader">
+                    <div class="results-info">
+                        <span id="resultsCount">0 results</span>
+                    </div>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Searching academic articles...</p>
+                </div>
+
+                <div class="error" id="error">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                        <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/>
+                        <path d="M24 14v14M24 34v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <h3>Something went wrong</h3>
+                    <p id="errorMessage"></p>
+                </div>
+
+                <div class="results-grid" id="resultsGrid"></div>
+
+                <div class="pagination" id="pagination">
+                    <button class="pagination-btn" id="prevBtn" disabled>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Previous
+                    </button>
+                    <div class="pagination-info">
+                        <span id="pageInfo">Page 1</span>
+                    </div>
+                    <button class="pagination-btn" id="nextBtn">
+                        Next
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M6 12l4-4-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="settingsModal">
+        <div class="modal-overlay" id="settingsOverlay"></div>
+        <div class="modal-content settings-content">
+            <button class="modal-close" id="settingsClose">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <div class="modal-body">
+                <h2 class="modal-article-title">Settings</h2>
+                
+                <div class="modal-section">
+                    <h3 class="modal-section-title">KCI API Key</h3>
+                    <p style="margin-bottom: 1rem; color: rgba(26, 26, 26, 0.6); font-size: 0.875rem;">
+                        Enter your KCI (Korea Citation Index) API key for searching articles.
+                    </p>
+                    <div class="settings-input-group">
+                        <input type="password" id="kciApiKeyInput" class="settings-input" placeholder="Enter KCI API key...">
+                        <button id="toggleKciApiKey" class="icon-btn-small" type="button">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M8 3C4.5 3 1.73 5.61 1 8c.73 2.39 3.5 5 7 5s6.27-2.61 7-5c-.73-2.39-3.5-5-7-5z" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="kciApiKeyFeedback" class="settings-feedback"></div>
+                    <div class="settings-actions">
+                        <button id="saveKciApiKey" class="settings-save-btn">Save KCI API Key</button>
+                        <button id="clearKciApiKey" class="settings-clear-btn">Clear</button>
+                    </div>
+                </div>
+                
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Gemini API Key</h3>
+                    <p style="margin-bottom: 1rem; color: rgba(26, 26, 26, 0.6); font-size: 0.875rem;">
+                        Enter your Google Gemini API key to generate infographics.
+                    </p>
+                    <div class="settings-input-group">
+                        <input type="password" id="geminiApiKeyInput" class="settings-input" placeholder="Enter Gemini API key...">
+                        <button id="toggleGeminiApiKey" class="icon-btn-small" type="button">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M8 3C4.5 3 1.73 5.61 1 8c.73 2.39 3.5 5 7 5s6.27-2.61 7-5c-.73-2.39-3.5-5-7-5z" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="geminiApiKeyFeedback" class="settings-feedback"></div>
+                    <div class="settings-actions">
+                        <button id="saveGeminiApiKey" class="settings-save-btn">Save Gemini API Key</button>
+                        <button id="clearGeminiApiKey" class="settings-clear-btn">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="history-panel" id="historyPanel">
+        <div class="history-header">
+            <h3>Infographic History</h3>
+            <button class="icon-btn-small" id="closeHistory">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M12 4L4 12M4 4l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="history-content" id="historyContent">
+            <p class="history-empty">No infographic history yet</p>
+        </div>
+        <button class="history-clear-btn" id="clearHistory">Clear All History</button>
+    </div>
+
+    <script src="app.js?v=1769613345"></script>
+</body>
+</html>
